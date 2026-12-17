@@ -1,0 +1,6 @@
+agent-framework-core==1.26.0
+agent-framework-foundry==1.16.2
+mcp==2.3.0
+uvicorn>=0.31.1,<1
+azure-identity>=1.25,<2
+python-dotenv>=1,<2

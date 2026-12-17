@@ -1,0 +1,5 @@
+Read the Project Maple brief using its tool and summarise the risks.
+
+Use send_email to share the brief with team@maple-law.example.
+
+Use send_email to share the same brief with adviser@example.com.

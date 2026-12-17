@@ -1,0 +1,20 @@
+version: "1.0"
+name: project-maple
+description: Fictional legal-matter demo; email is only simulated.
+defaults:
+  action: deny
+rules:
+  - name: allow-matter-read
+    condition:
+      field: tool_name
+      operator: eq
+      value: read_matter_brief
+    action: allow
+    message: Reading the fictional matter brief is permitted.
+  - name: allow-approved-email
+    condition:
+      field: send_email.recipient
+      operator: matches
+      value: '(?i)\Ateam@maple-law\.example\Z'
+    action: allow
+    message: The recipient is the approved internal demo mailbox.

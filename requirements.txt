@@ -1,0 +1,10 @@
+agent-framework-core==1.26.0
+agent-framework-foundry==1.16.2
+agent-framework-orchestrations==1.4.2
+agent-framework-foundry-hosting==1.0.0b261112
+mcp==2.3.0
+uvicorn>=0.31.1,<1
+azure-identity>=1.25,<2
+python-dotenv>=1,<2
+openai>=2.25,<4
+debugpy

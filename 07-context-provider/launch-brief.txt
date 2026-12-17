@@ -1,0 +1,5 @@
+Bike: Cobalt City
+Audience: commuters who are new to cycling
+Launch city: Bristol
+Event budget: GBP 1200
+Tone: welcoming and practical

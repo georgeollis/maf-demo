@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Lab 08 - Terminal chat",
+      "type": "process",
+      "command": "${workspaceFolder}\\08-agent-governance\\.venv\\Scripts\\python.exe",
+      "args": ["${workspaceFolder}\\08-agent-governance\\main.py"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "AZURE_EXTENSION_DIR": "${workspaceFolder}\\.azure-cli-extensions",
+          "PYTHONIOENCODING": "utf-8"
+        }
+      },
+      "presentation": {"reveal": "always", "focus": true, "panel": "dedicated"},
+      "problemMatcher": []
+    },
+    {
+      "label": "Offline lab tests",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-m", "unittest", "discover", "-s", "tests", "-v"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": []
+    },
+    {
+      "label": "Open Agent Inspector",
+      "type": "shell",
+      "command": "Write-Output '${input:inspector}'",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "inspector",
+      "type": "command",
+      "command": "ai-mlstudio.openTestTool",
+      "args": {"triggeredFrom": "tasks", "port": 8088}
+    }
+  ]
+}

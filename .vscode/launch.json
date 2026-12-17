@@ -1,0 +1,46 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Remote MCP lab (HTTP server)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}\\09-remote-mcp\\main.py",
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}\\.env",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Current lab",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}\\.env",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Governance lab (x64)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}\\08-agent-governance\\main.py",
+      "python": "${workspaceFolder}\\08-agent-governance\\.venv\\Scripts\\python.exe",
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}\\.env",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Hosted lab (Responses server)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}\\04-hosted-agent\\main.py",
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}\\.env",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

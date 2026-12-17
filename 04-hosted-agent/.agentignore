@@ -1,0 +1,10 @@
+.env
+.env.*
+.azure/
+.git/
+.venv/
+.vscode/
+__pycache__/
+*.pyc
+README.md
+azure.yaml
