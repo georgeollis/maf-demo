@@ -1,8 +1,9 @@
-# Microsoft Agent Framework: nine small demo labs
+# Microsoft Agent Framework: eleven small demo labs
 
 One concept per folder. Start with a model call wrapped as an agent; add
 orchestration, hosting and a harness; inspect the framework-free loop and
-then inject custom context, enforce tool governance and expose an agent over MCP.
+then inject custom context, enforce tool governance, expose an agent over MCP,
+nest workflows with persisted state and add a human approval boundary.
 
 | Lab | What to show | Suggested time |
 | --- | --- | --- |
@@ -15,6 +16,8 @@ then inject custom context, enforce tool governance and expose an agent over MCP
 | [07 - Context provider](07-context-provider/README.md) | Custom `ContextProvider` reloads a local brief before each turn | 10 minutes |
 | [08 - Agent governance](08-agent-governance/README.md) | Legal-matter assistant with native YAML policy engine, toolkit guard and audit log | 10 minutes |
 | [09 - Remote MCP server](09-remote-mcp/README.md) | `agent.as_mcp_server()` exposes an agent over Streamable HTTP | 10 minutes |
+| [10 - Nested workflows](10-nested-workflow/README.md) | Three workflow layers, isolated state and file-backed checkpoint recovery | 10 minutes |
+| [11 - Human in the loop](11-human-in-the-loop/README.md) | Native approval request/response, pause and resume before a local write | 10 minutes |
 
 ## Setup (PowerShell)
 
@@ -52,6 +55,8 @@ python .\02-built-in-workflow\main.py
 python .\03-custom-workflow\main.py
 python .\05-maf-harness\main.py
 python .\07-context-provider\main.py
+python .\10-nested-workflow\main.py
+python .\11-human-in-the-loop\main.py
 python -m unittest discover -s tests -v
 ```
 
@@ -81,7 +86,7 @@ security. Publishing this source repository does not deploy any service.
 
 ## Terminal chat
 
-All labs except 04 and 09 start terminal chat by default. No flags are needed:
+Labs 01-03 and 05-08 start terminal chat by default. No flags are needed:
 
 ```powershell
 python .\01-single-agent\main.py
@@ -95,6 +100,13 @@ python .\07-context-provider\main.py
 
 `--chat` remains supported. Labs 01, 02, 03, 05 and 07 accept `--demo` to run
 a fixed prompt instead; Lab 08 runs a fixed read/publish demonstration.
+
+Labs 10 and 11 prompt for one brief and exit after that workflow run. Both
+support `--brief` and `--demo`; Lab 11 still requires explicit human approval.
+Their native file checkpoints can be restored using `--resume <checkpoint-id>`.
+See [nested workflow recovery](10-nested-workflow/README.md#inspect-and-resume)
+and [human review recovery](11-human-in-the-loop/README.md#resume-in-a-new-process).
+State and generated output stay in each lab's ignored `workspace` directory.
 
 For Lab 04, start `python .\04-hosted-agent\main.py` in one terminal, then
 run `python .\04-hosted-agent\main.py --chat` in another. This client talks
@@ -135,6 +147,10 @@ the compatible published versions used for these labs.
   rather than relying only on model instructions.
 - **Agent as MCP server:** expose a whole agent as a tool that MCP clients can
   discover and invoke over HTTP, rather than adding MCP tools to that agent.
+- **Nested workflow:** compose workflows as executor nodes, with isolated
+  child state captured in the parent's checkpoints.
+- **Human in the loop:** suspend a workflow for an external decision before
+  allowing a side effect, rather than asking the model to approve itself.
 
 Lab 05 uses MAF's built-in harness, **not** the Foundry-managed Copilot harness.
 Lab 06 uses the OpenAI SDK directly, with Azure identity for authentication
